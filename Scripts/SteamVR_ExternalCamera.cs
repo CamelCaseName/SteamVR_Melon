@@ -205,7 +205,7 @@ namespace Valve.VR
             cam.fieldOfView = config.fov;
             cam.useOcclusionCulling = false;
             cam.enabled = false; // manually rendered
-            cam.rect = new Rect(0, 0, 1, 1); //fix order of operations issue
+            cam.rect = new Rect(0, 0, 1, 1); //order of operations issue
 
             colorMat = new Material(Shader.Find("Custom/SteamVR_ColorOut"));
             alphaMat = new Material(Shader.Find("Custom/SteamVR_AlphaOut"));

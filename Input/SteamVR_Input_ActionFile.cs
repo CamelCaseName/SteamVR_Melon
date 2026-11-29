@@ -36,7 +36,7 @@ namespace Valve.VR
 
         public void SaveHelperLists()
         {
-            //fix actions list
+            // actions list
             foreach (var actionset in action_sets)
             {
                 actionset.actionsList.Clear();

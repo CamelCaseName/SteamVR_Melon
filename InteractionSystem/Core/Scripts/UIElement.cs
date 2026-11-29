@@ -90,7 +90,7 @@ namespace Valve.VR.InteractionSystem
         public void SetDebugMesh(string prefabName)
         {
             //didnt work
-            if (debugPlacements)
+            if (debugPlacements && collider is not null)
             {
                 GameObject floor = GameObject.Find(prefabName);
                 if (floor is not null)
@@ -98,6 +98,7 @@ namespace Valve.VR.InteractionSystem
                     var render = floor.GetComponent<MeshRenderer>();
                     if (render is not null)
                     {
+                        MelonLogger.Msg("creating debug material for " + name);
                         Material m = new(render.material);
                         var mesh = collider.gameObject.AddComponent<MeshRenderer>();
                         mesh.material = m;
@@ -259,6 +260,7 @@ namespace Valve.VR.InteractionSystem
                 return;
             }
 
+            //fix colliders on the game menu are not updated?? very sus because they are childs??
             //update collider if needed
             if (rect.sizeDelta.x != colliderRoot.localScale.x || rect.sizeDelta.y != colliderRoot.localScale.y || colliderRoot.localScale.z != 0.1f)
             {
