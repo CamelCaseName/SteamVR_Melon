@@ -270,12 +270,13 @@ namespace Valve.VR.InteractionSystem
             //except when timescale is (near) zero, then physics arent updated
             if (Time.timeScale < 0.01f && colliderRoot.localPosition != rect.localPosition + new Vector3(0, 0, -0.05f))
             {
+                MelonLogger.Msg("adjusting collider on " + name);
                 colliderRoot.localPosition = rect.localPosition + new Vector3(0, 0, -0.05f);
             }
-            else if (colliderRoot.localPosition != rect.localPosition + new Vector3(0, 0, -0.05f))
-            {
-                MelonLogger.Msg("timescale " + Time.timeScale);
-            }
+            //else if (colliderRoot.localPosition != rect.localPosition + new Vector3(0, 0, -0.05f))
+            //{
+            //    MelonLogger.Msg("timescale " + Time.timeScale);
+            //}
         }
     }
 }
