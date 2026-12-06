@@ -260,7 +260,6 @@ namespace Valve.VR.InteractionSystem
                 return;
             }
 
-            //fix colliders on the game menu are not updated?? very sus because they are childs??
             //update collider if needed
             if (rect.sizeDelta.x != colliderRoot.localScale.x || rect.sizeDelta.y != colliderRoot.localScale.y || colliderRoot.localScale.z != 0.1f)
             {
@@ -268,10 +267,15 @@ namespace Valve.VR.InteractionSystem
             }
 
             //we dont have to adjust local position as we are already childs of the button!
-            //if (rect.localPosition != rect.localPosition + new Vector3(0, 0, -0.05f))
-            //{
-            //    colliderRoot.localPosition = rect.localPosition + new Vector3(0, 0, -0.05f);
-            //}
+            //except when timescale is (near) zero, then physics arent updated
+            if (Time.timeScale < 0.01f && colliderRoot.localPosition != rect.localPosition + new Vector3(0, 0, -0.05f))
+            {
+                colliderRoot.localPosition = rect.localPosition + new Vector3(0, 0, -0.05f);
+            }
+            else if (colliderRoot.localPosition != rect.localPosition + new Vector3(0, 0, -0.05f))
+            {
+                MelonLogger.Msg("timescale " + Time.timeScale);
+            }
         }
     }
 }
