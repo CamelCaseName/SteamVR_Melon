@@ -147,6 +147,11 @@ namespace Valve.VR.InteractionSystem
             }
         }
 
+        public void UpdateScroll(float change)
+        {
+            scrollRect?.SetVerticalNormalizedPosition(scrollRect?.verticalNormalizedPosition ?? 1 + change);
+        }
+
         private void OnSliderChange(float obj)
         {
             if (!enabled)
