@@ -51,6 +51,9 @@ namespace Valve.VR.InteractionSystem
                 rect = GetComponent<RectTransform>();
                 rect ??= GetComponentInChildren<RectTransform>();
                 rect ??= GetComponentInParent<RectTransform>();
+                //var transformedSize = canvas.transform.InverseTransformVector(new(rect.sizeDelta.x, rect.sizeDelta.y));
+                //BoxGO.transform.localScale = new(transformedSize.magnitude, transformedSize.y, 0.1f);
+                /////////fix scaling in in game menus seems wrong somehow
                 BoxGO.transform.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, 0.1f);
                 BoxGO.transform.localPosition = new(0, 0, -0.05f);
                 colliderRoot = BoxGO.transform;
@@ -89,6 +92,7 @@ namespace Valve.VR.InteractionSystem
 
         public void SetDebugMesh(string prefabName)
         {
+            MelonLogger.Msg("creating debug material for " + name);
             //didnt work
             if (debugPlacements && collider is not null)
             {
@@ -98,7 +102,7 @@ namespace Valve.VR.InteractionSystem
                     var render = floor.GetComponent<MeshRenderer>();
                     if (render is not null)
                     {
-                        MelonLogger.Msg("creating debug material for " + name);
+                        MelonLogger.Msg("created debug material for " + name);
                         Material m = new(render.material);
                         var mesh = collider.gameObject.AddComponent<MeshRenderer>();
                         mesh.material = m;
@@ -111,6 +115,11 @@ namespace Valve.VR.InteractionSystem
 
         private void UpdateColliderForScrollRect(BoxCollider collider)
         {
+            if (WasCollected || !enabled)
+            {
+                return;
+            }
+
             partialVisible = false;
             var view = scrollRect.m_ViewBounds;
             var coll = collider.bounds;
@@ -243,6 +252,10 @@ namespace Valve.VR.InteractionSystem
 
         protected void Update()
         {
+            if (!enabled)
+            {
+                return;
+            }
             if (canvas is null)
             {
                 canvas ??= GetComponent<Canvas>();
@@ -270,18 +283,7 @@ namespace Valve.VR.InteractionSystem
             {
                 colliderRoot.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, 0.1f);
             }
-
-            //we dont have to adjust local position as we are already childs of the button!
-            //except when timescale is (near) zero, then physics arent updated
-            if (Time.timeScale < 0.01f && colliderRoot.localPosition != rect.localPosition + new Vector3(0, 0, -0.05f))
-            {
-                MelonLogger.Msg("adjusting collider on " + name);
-                colliderRoot.localPosition = rect.localPosition + new Vector3(0, 0, -0.05f);
-            }
-            //else if (colliderRoot.localPosition != rect.localPosition + new Vector3(0, 0, -0.05f))
-            //{
-            //    MelonLogger.Msg("timescale " + Time.timeScale);
-            //}
+            //positionis not needed
         }
     }
 }
