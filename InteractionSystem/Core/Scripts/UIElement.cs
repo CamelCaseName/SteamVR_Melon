@@ -53,7 +53,6 @@ namespace Valve.VR.InteractionSystem
                 rect ??= GetComponentInParent<RectTransform>();
                 //var transformedSize = canvas.transform.InverseTransformVector(new(rect.sizeDelta.x, rect.sizeDelta.y));
                 //BoxGO.transform.localScale = new(transformedSize.magnitude, transformedSize.y, 0.1f);
-                /////////fix scaling in in game menus seems wrong somehow
                 BoxGO.transform.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, 0.1f);
                 BoxGO.transform.localPosition = new(0, 0, -0.05f);
                 colliderRoot = BoxGO.transform;
@@ -71,7 +70,7 @@ namespace Valve.VR.InteractionSystem
                 slider?.onValueChanged.AddListener(new Action<float>(OnSliderChange));
 
                 scrollRect = GetComponentInParent<ScrollRect>();
-                //todo if we are in a scrollview only show what is visible -> investigate more with explorer
+                //todo if we are in a scrollview only have colliders for what is visible -> investigate more with explorer
                 //we can surely get the world coords of the scrollview rect and then the coords of our ui element and decide based on that
                 scrollRect?.onValueChanged.AddListener((Action<Vector2>)((Vector2 change) =>
                 {
@@ -92,7 +91,7 @@ namespace Valve.VR.InteractionSystem
 
         public void SetDebugMesh(string prefabName)
         {
-            MelonLogger.Msg("creating debug material for " + name);
+            //MelonLogger.Msg("creating debug material for " + name);
             //didnt work
             if (debugPlacements && collider is not null)
             {
@@ -208,7 +207,7 @@ namespace Valve.VR.InteractionSystem
             {
                 return;
             }
-            if (hand.uiInteractAction != null && hand.uiInteractAction.stateUp)
+            if (posIsValid && hand.uiInteractAction != null && hand.uiInteractAction.stateDown)
             {
                 //we get here correctly, but nothing happens. either unityexplorers fault or we need to just hook the internal bit where the action resides and call it ourselves...
                 //it is unityexplorers fault because of its own input system
@@ -216,7 +215,7 @@ namespace Valve.VR.InteractionSystem
                 InputModule.Instance.Submit(gameObject);
                 OnSubmit?.Invoke();
             }
-            else if (hand.uiInteractAction != null && hand.uiInteractAction.stateUp && posIsValid)
+            else if (hand.uiInteractAction != null && hand.uiInteractAction.stateDown && posIsValid)
             {
                 //MelonLogger.Msg("moving pressed pointer over " + gameObject.name);
                 if (!startedMove)

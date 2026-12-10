@@ -558,7 +558,7 @@ namespace SteamVR_Melon.Scripts
             var oldPosition = target.transform.localPosition;
             var oldRotation = target.transform.localRotation;
             var basePosition = target.transform.position;
-            var baseRotation = Quaternion.Euler(0, target.transform.rotation.eulerAngles.y, 0);
+            var baseRotation = Quaternion.Euler(0, target.transform.eulerAngles.y, 0);
 
             var transform = camera.transform;
 
