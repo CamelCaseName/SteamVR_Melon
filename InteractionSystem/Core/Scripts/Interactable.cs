@@ -311,6 +311,7 @@ namespace Valve.VR.InteractionSystem
         {
             //we correctly get till here. the event works for UI, but not in game??
             //MelonLogger.Msg("hover update called on " + name + " by " + hand.name + ", running for: " + HandHoverUpdate.GetInvocationList().Length);
+            //only ui elements get the double call
             HandHoverUpdate(hand, position, posIsValid);
         }
 

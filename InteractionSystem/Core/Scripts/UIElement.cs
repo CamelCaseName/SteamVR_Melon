@@ -4,6 +4,7 @@
 //
 //=============================================================================
 
+using Il2CppInterop.Runtime.Attributes;
 using MelonLoader;
 using System;
 using UnityEngine;
@@ -16,6 +17,8 @@ namespace Valve.VR.InteractionSystem
     public class UIElement : MonoBehaviour
     {
         public UIElement(IntPtr L) : base(L) { }
+
+        public float depth = 0.1f;
         public CustomEvents.UnityEventHand onHandClick = new();
 
         protected Hand currentHand;
@@ -29,6 +32,7 @@ namespace Valve.VR.InteractionSystem
         bool startedMove = false;
         private ScrollRect scrollRect;
         private bool partialVisible = false;
+        [HideFromIl2Cpp]
         public event Action OnSubmit;
 
         //-------------------------------------------------
@@ -53,8 +57,8 @@ namespace Valve.VR.InteractionSystem
                 rect ??= GetComponentInParent<RectTransform>();
                 //var transformedSize = canvas.transform.InverseTransformVector(new(rect.sizeDelta.x, rect.sizeDelta.y));
                 //BoxGO.transform.localScale = new(transformedSize.magnitude, transformedSize.y, 0.1f);
-                BoxGO.transform.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, 0.1f);
-                BoxGO.transform.localPosition = new(0, 0, -0.05f);
+                BoxGO.transform.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, depth);
+                BoxGO.transform.localPosition = new(0, 0, -depth / 2);
                 colliderRoot = BoxGO.transform;
 
                 interactable = GetComponent<Interactable>();
@@ -203,11 +207,11 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         private void HandHoverUpdate(Hand hand, Vector2 position, bool posIsValid)
         {
-            if (!enabled)
+            if (!enabled || !posIsValid)
             {
                 return;
             }
-            if (posIsValid && hand.uiInteractAction != null && hand.uiInteractAction.stateDown)
+            if (hand.uiInteractAction != null && hand.uiInteractAction.stateDown)
             {
                 //we get here correctly, but nothing happens. either unityexplorers fault or we need to just hook the internal bit where the action resides and call it ourselves...
                 //it is unityexplorers fault because of its own input system
@@ -215,7 +219,7 @@ namespace Valve.VR.InteractionSystem
                 InputModule.Instance.Submit(gameObject);
                 OnSubmit?.Invoke();
             }
-            else if (hand.uiInteractAction != null && hand.uiInteractAction.stateDown && posIsValid)
+            else if (hand.uiInteractAction != null && hand.uiInteractAction.stateDown)
             {
                 //MelonLogger.Msg("moving pressed pointer over " + gameObject.name);
                 if (!startedMove)
@@ -228,7 +232,7 @@ namespace Valve.VR.InteractionSystem
                     InputModule.Instance.PointerPressedUpdate(gameObject, position);
                 }
             }
-            else if (posIsValid)
+            else
             {
                 if (startedMove)
                 {
@@ -278,9 +282,9 @@ namespace Valve.VR.InteractionSystem
             }
 
             //update collider if needed
-            if (rect.sizeDelta.x != colliderRoot.localScale.x || rect.sizeDelta.y != colliderRoot.localScale.y || colliderRoot.localScale.z != 0.1f)
+            if (rect.sizeDelta.x != colliderRoot.localScale.x || rect.sizeDelta.y != colliderRoot.localScale.y || colliderRoot.localScale.z != depth)
             {
-                colliderRoot.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, 0.1f);
+                colliderRoot.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, depth);
             }
             //positionis not needed
         }
