@@ -5,6 +5,7 @@
 //=============================================================================
 
 using Il2CppInterop.Runtime.Attributes;
+using Il2CppTMPro;
 using MelonLoader;
 using System;
 using UnityEngine;
@@ -31,6 +32,9 @@ namespace Valve.VR.InteractionSystem
         private BoxCollider collider;
         bool startedMove = false;
         private ScrollRect scrollRect;
+        bool isDropDownElement = false;
+        private Dropdown dropdown;
+        private TMP_Dropdown dropdown2;
         private bool partialVisible = false;
         [HideFromIl2Cpp]
         public event Action OnSubmit;
@@ -81,10 +85,23 @@ namespace Valve.VR.InteractionSystem
                     UpdateColliderForScrollRect(collider);
                 }));
 
-                if (scrollRect is not null)
+                if (scrollRect != null)
                 {
                     MelonLogger.Msg(gameObject.name + " found scrollrect" + scrollRect.name);
                     UpdateColliderForScrollRect(collider);
+                }
+
+                var dropdownitem = GetComponent<Dropdown.DropdownItem>();
+                //todo if we are in a scrollview only have colliders for what is visible -> investigate more with explorer
+                //we can surely get the world coords of the scrollview rect and then the coords of our ui element and decide based on that
+                dropdown = GetComponent<Dropdown>();
+                dropdown ??= GetComponentInParent<Dropdown>();
+
+                if (dropdownitem != null && dropdown != null)
+                {
+                    MelonLogger.Msg(gameObject.name + " found dropdown" + dropdown.name);
+                    //dropdown.
+                    //dropdown.
                 }
             }
             catch (Exception e)
@@ -207,11 +224,11 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         private void HandHoverUpdate(Hand hand, Vector2 position, bool posIsValid)
         {
-            if (!enabled || !posIsValid)
+            if (!enabled || !posIsValid || hand.uiInteractAction == null)
             {
                 return;
             }
-            if (hand.uiInteractAction != null && hand.uiInteractAction.stateDown)
+            if (hand.uiInteractAction.GetStateUp(hand.handType))
             {
                 //we get here correctly, but nothing happens. either unityexplorers fault or we need to just hook the internal bit where the action resides and call it ourselves...
                 //it is unityexplorers fault because of its own input system
@@ -219,7 +236,7 @@ namespace Valve.VR.InteractionSystem
                 InputModule.Instance.Submit(gameObject);
                 OnSubmit?.Invoke();
             }
-            else if (hand.uiInteractAction != null && hand.uiInteractAction.stateDown)
+            else if (hand.uiInteractAction.GetState(hand.handType))
             {
                 //MelonLogger.Msg("moving pressed pointer over " + gameObject.name);
                 if (!startedMove)
