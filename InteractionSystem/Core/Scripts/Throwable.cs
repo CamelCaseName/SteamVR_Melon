@@ -63,10 +63,10 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         protected virtual void Awake()
         {
-            velocityEstimator = GetComponent<VelocityEstimator>();
-            interactable = GetComponent<Interactable>();
+            velocityEstimator =this.GetComponent<VelocityEstimator>();
+            interactable =this.GetComponent<Interactable>();
 
-            rigidbody = GetComponent<Rigidbody>();
+            rigidbody =this.GetComponent<Rigidbody>();
             if (rigidbody is null || velocityEstimator is null || interactable is null)
             {
                 MelonLogger.Msg("sth was null on " + name);

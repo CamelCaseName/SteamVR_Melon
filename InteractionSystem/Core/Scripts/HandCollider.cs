@@ -82,7 +82,7 @@ namespace Valve.VR.InteractionSystem
 
         private void Awake()
         {
-            rigidbody = GetComponent<Rigidbody>();
+            rigidbody =this.GetComponent<Rigidbody>();
             rigidbody.maxAngularVelocity = 50;
         }
 

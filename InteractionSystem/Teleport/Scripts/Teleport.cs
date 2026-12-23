@@ -157,7 +157,7 @@ namespace Valve.VR.InteractionSystem
             fullTintAlpha = pointVisibleMaterial.GetColor(tintColorID).a;
 #endif
 
-            teleportArc = GetComponent<TeleportArc>();
+            teleportArc =this.GetComponent<TeleportArc>();
             teleportArc.traceLayerMask = traceLayerMask;
 
             loopingAudioMaxVolume = loopingAudioSource.volume;

@@ -47,7 +47,7 @@ namespace Valve.VR.InteractionSystem
         private void Start()
         {
             initialScale = transform.localScale;
-            interactable = GetComponent<Interactable>();
+            interactable =this.GetComponent<Interactable>();
         }
 
         private void Update()

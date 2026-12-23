@@ -25,14 +25,14 @@ namespace Valve.VR.InteractionSystem
         {
             if (animator == null)
             {
-                animator = GetComponent<Animator>();
+                animator =this.GetComponent<Animator>();
             }
 
             animator.speed = 0.0f;
 
             if (linearMapping == null)
             {
-                linearMapping = GetComponent<LinearMapping>();
+                linearMapping =this.GetComponent<LinearMapping>();
             }
         }
 

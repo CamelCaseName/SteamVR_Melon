@@ -35,14 +35,14 @@ namespace Valve.VR.InteractionSystem
         protected virtual void Awake()
         {
             mappingChangeSamples = new float[numMappingChangeSamples];
-            interactable = GetComponent<Interactable>();
+            interactable =this.GetComponent<Interactable>();
         }
 
         protected virtual void Start()
         {
             if (linearMapping == null)
             {
-                linearMapping = GetComponent<LinearMapping>();
+                linearMapping =this.GetComponent<LinearMapping>();
             }
 
             if (linearMapping == null)

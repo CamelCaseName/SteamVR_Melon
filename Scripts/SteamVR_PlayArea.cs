@@ -112,7 +112,7 @@ namespace Valve.VR
 
             if (borderThickness == 0.0f)
             {
-                GetComponent<MeshFilter>().mesh = null;
+               this.GetComponent<MeshFilter>().mesh = null;
                 return;
             }
 
@@ -168,13 +168,13 @@ namespace Valve.VR
             };
 
             var mesh = new Mesh();
-            GetComponent<MeshFilter>().mesh = mesh;
+           this.GetComponent<MeshFilter>().mesh = mesh;
             mesh.vertices = vertices;
             mesh.uv = uv;
             mesh.colors = colors;
             mesh.triangles = triangles;
 
-            var renderer = GetComponent<MeshRenderer>();
+            var renderer =this.GetComponent<MeshRenderer>();
             renderer.material = new Material(Shader.Find("Sprites/Default"));
             renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
@@ -224,7 +224,7 @@ namespace Valve.VR
         {
             if (Application.isPlaying)
             {
-                GetComponent<MeshRenderer>().enabled = drawInGame;
+               this.GetComponent<MeshRenderer>().enabled = drawInGame;
 
                 // No need to remain enabled at runtime.
                 // Anyone that wants to change properties at runtime
@@ -243,7 +243,7 @@ namespace Valve.VR
         [Il2CppInterop.Runtime.Attributes.HideFromIl2Cpp]
         IEnumerator UpdateBounds()
         {
-            GetComponent<MeshFilter>().mesh = null; // clear existing
+           this.GetComponent<MeshFilter>().mesh = null; // clear existing
 
             var chaperone = OpenVR.Chaperone;
             if (chaperone == null)

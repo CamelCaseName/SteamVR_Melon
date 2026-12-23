@@ -64,7 +64,6 @@ namespace Valve.VR.InteractionSystem
         }
 
         //-------------------------------------------------
-        //todo check if hover events work for dropdowns and stuff
         public void HoverBegin(GameObject gameObject, Vector2 pointerPosition, bool PosIsValid)
         {
             PointerEventData pointerEventData = new(eventSystem);

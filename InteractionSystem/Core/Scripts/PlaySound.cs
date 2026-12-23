@@ -67,7 +67,7 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         void Awake()
         {
-            audioSource = GetComponent<AudioSource>();
+            audioSource =this.GetComponent<AudioSource>();
             clip = audioSource.clip;
 
             // audio source play on awake is true, just play the PlaySound immediately

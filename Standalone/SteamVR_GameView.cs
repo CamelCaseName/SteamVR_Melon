@@ -15,7 +15,7 @@ namespace Standalone
         {
             if (cam == null)
             {
-                cam = GetComponent<Camera>();
+                cam =this.GetComponent<Camera>();
                 if (cam == null)
                 {
                     cam = gameObject.AddComponent<Camera>();
@@ -49,7 +49,7 @@ namespace Standalone
             SteamVR instance = SteamVR.Instance;
             if (!cam)
             {
-                cam = GetComponent<Camera>();
+                cam =this.GetComponent<Camera>();
             }
             float num = scale * cam.aspect / instance.Aspect;
             float x = -scale;

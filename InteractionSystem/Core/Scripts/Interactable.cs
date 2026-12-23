@@ -108,7 +108,7 @@ namespace Valve.VR.InteractionSystem
 
         protected virtual void Awake()
         {
-            skeletonPoser = GetComponent<SteamVRSkeletonPoser>();
+            skeletonPoser =this.GetComponent<SteamVRSkeletonPoser>();
         }
 
         protected virtual void Start()

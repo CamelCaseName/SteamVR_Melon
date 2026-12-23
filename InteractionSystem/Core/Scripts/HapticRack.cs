@@ -38,7 +38,7 @@ namespace Valve.VR.InteractionSystem
         {
             if (linearMapping == null)
             {
-                linearMapping = GetComponent<LinearMapping>();
+                linearMapping =this.GetComponent<LinearMapping>();
             }
         }
 

@@ -213,7 +213,7 @@ namespace Valve.VR
 
         void Awake()
         {
-            camera = GetComponent<Camera>(); // cached to avoid runtime lookup
+            camera = this.GetComponent<Camera>(); // cached to avoid runtime lookup
             ForceLast();
         }
 
@@ -316,7 +316,7 @@ namespace Valve.VR
                     transform.GetChild(0).parent = head;
                 }
 
-                var audioListener = GetComponent<AudioListener>();
+                var audioListener = this.GetComponent<AudioListener>();
                 if (audioListener != null)
                 {
                     DestroyImmediate(audioListener);

@@ -38,7 +38,7 @@ namespace Valve.VR.InteractionSystem
             //
             // Copy mesh filter
             //
-            MeshFilter sourceMeshFilter = GetComponent<MeshFilter>();
+            MeshFilter sourceMeshFilter =this.GetComponent<MeshFilter>();
             if (sourceMeshFilter != null)
             {
                 MeshFilter destMeshFilter = seeThru.AddComponent<MeshFilter>();
@@ -48,7 +48,7 @@ namespace Valve.VR.InteractionSystem
             //
             // Copy mesh renderer
             //
-            MeshRenderer sourceMeshRenderer = GetComponent<MeshRenderer>();
+            MeshRenderer sourceMeshRenderer =this.GetComponent<MeshRenderer>();
             if (sourceMeshRenderer != null)
             {
                 sourceRenderer = sourceMeshRenderer;
@@ -58,7 +58,7 @@ namespace Valve.VR.InteractionSystem
             //
             // Copy skinned mesh renderer
             //
-            SkinnedMeshRenderer sourceSkinnedMeshRenderer = GetComponent<SkinnedMeshRenderer>();
+            SkinnedMeshRenderer sourceSkinnedMeshRenderer =this.GetComponent<SkinnedMeshRenderer>();
             if (sourceSkinnedMeshRenderer != null)
             {
                 SkinnedMeshRenderer destSkinnedMeshRenderer = seeThru.AddComponent<SkinnedMeshRenderer>();

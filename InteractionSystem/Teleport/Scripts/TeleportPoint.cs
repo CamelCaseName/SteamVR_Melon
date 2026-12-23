@@ -66,7 +66,7 @@ namespace Valve.VR.InteractionSystem
         {
             GetRelevantComponents();
 
-            animation = GetComponent<Animation>();
+            animation =this.GetComponent<Animation>();
 
             tintColorID = Shader.PropertyToID( "_BaseColor" );
 

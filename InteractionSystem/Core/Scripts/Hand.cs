@@ -954,19 +954,19 @@ namespace Valve.VR.InteractionSystem
             {
                 //MelonLogger.Msg("checking hover sphere");
                 float scaledHoverRadius = hoverSphereRadius * Mathf.Abs(SteamVRUtils.GetLossyScale(hoverSphereTransform));
-                CheckHoveringForTransform(hoverSphereTransform.position, scaledHoverRadius, ref closestDistance, ref closestInteractable, Color.green);
+                CheckHoveringForTransform(hoverSphereTransform.position, scaledHoverRadius, ref closestDistance, ref closestInteractable, Color.green, QueryTriggerInteraction.Collide);
             }
 
             if (useControllerHoverComponent && mainRenderModel != null && mainRenderModel.IsControllerVisibile())
             {
                 float scaledHoverRadius = controllerHoverRadius * Mathf.Abs(SteamVRUtils.GetLossyScale(this.transform));
-                CheckHoveringForTransform(mainRenderModel.GetControllerPosition(controllerHoverComponent), scaledHoverRadius / 2f, ref closestDistance, ref closestInteractable, Color.blue);
+                CheckHoveringForTransform(mainRenderModel.GetControllerPosition(controllerHoverComponent), scaledHoverRadius / 2f, ref closestDistance, ref closestInteractable, Color.blue, QueryTriggerInteraction.Ignore);
             }
 
             if (useFingerJointHover && mainRenderModel != null && mainRenderModel.IsHandVisibile())
             {
                 float scaledHoverRadius = fingerJointHoverRadius * Mathf.Abs(SteamVRUtils.GetLossyScale(this.transform));
-                CheckHoveringForTransform(mainRenderModel.GetBonePosition((int)fingerJointHover), scaledHoverRadius / 2f, ref closestDistance, ref closestInteractable, Color.yellow);
+                CheckHoveringForTransform(mainRenderModel.GetBonePosition((int)fingerJointHover), scaledHoverRadius / 2f, ref closestDistance, ref closestInteractable, Color.yellow, QueryTriggerInteraction.Ignore);
             }
 
             // Hover on this one
@@ -994,7 +994,7 @@ namespace Valve.VR.InteractionSystem
         }
 
         [HideFromIl2Cpp]
-        protected virtual bool CheckHoveringForTransform(Vector3 hoverPosition, float hoverRadius, ref float closestDistance, ref Interactable closestInteractable, Color debugColor)
+        protected virtual bool CheckHoveringForTransform(Vector3 hoverPosition, float hoverRadius, ref float closestDistance, ref Interactable closestInteractable, Color debugColor, QueryTriggerInteraction trigger)
         {
             try
             {
@@ -1006,7 +1006,7 @@ namespace Valve.VR.InteractionSystem
                     overlappingColliders[i] = null;
                 }
 
-                int numColliding = PhysicsScene.OverlapSphereNonAlloc_Internal(handPhysicScene, hoverPosition, hoverRadius, overlappingColliders, hoverLayerMask.value, QueryTriggerInteraction.Ignore);
+                int numColliding = PhysicsScene.OverlapSphereNonAlloc_Internal(handPhysicScene, hoverPosition, hoverRadius, overlappingColliders, hoverLayerMask.value, trigger);
                 //we get some colliding speres here
                 if (numColliding >= ColliderArraySize)
                 {
@@ -1390,7 +1390,7 @@ namespace Valve.VR.InteractionSystem
             {
                 if (noSteamVRFallbackCamera)
                 {
-                    velocityTarget /= 10; //hacky fix for fallback
+                    velocityTarget /= 10;
                 }
 
                 realNumbers = true;
@@ -1418,7 +1418,7 @@ namespace Valve.VR.InteractionSystem
 
                 if (noSteamVRFallbackCamera)
                 {
-                    angularTarget /= 10; //hacky fix for fallback
+                    angularTarget /= 10;
                 }
 
                 realNumbers &= true;

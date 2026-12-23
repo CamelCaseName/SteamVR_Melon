@@ -24,12 +24,12 @@ namespace Valve.VR.InteractionSystem
         {
             if (skinnedMesh == null)
             {
-                skinnedMesh = GetComponent<SkinnedMeshRenderer>();
+                skinnedMesh =this.GetComponent<SkinnedMeshRenderer>();
             }
 
             if (linearMapping == null)
             {
-                linearMapping = GetComponent<LinearMapping>();
+                linearMapping =this.GetComponent<LinearMapping>();
             }
         }
 

@@ -5,6 +5,7 @@
 //=============================================================================
 
 using Il2CppInterop.Runtime.Attributes;
+using SteamVR_Melon;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -138,7 +139,7 @@ namespace Valve.VR.InteractionSystem
 
             if (linearMapping == null)
             {
-                linearMapping = GetComponent<LinearMapping>();
+                linearMapping = this.GetComponent<LinearMapping>();
             }
 
             if (linearMapping == null)

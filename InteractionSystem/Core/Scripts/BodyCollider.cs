@@ -4,6 +4,7 @@
 //
 //=============================================================================
 
+using SteamVR_Melon;
 using System;
 using UnityEngine;
 
@@ -22,7 +23,7 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         void Awake()
         {
-            capsuleCollider = GetComponent<CapsuleCollider>();
+            capsuleCollider =this.GetComponent<CapsuleCollider>();
         }
 
         //-------------------------------------------------

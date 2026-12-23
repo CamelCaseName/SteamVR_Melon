@@ -44,7 +44,7 @@ namespace Valve.VR.InteractionSystem
         {
             try
             {
-                canvas ??= GetComponent<Canvas>();
+                canvas ??= this.GetComponent<Canvas>();
                 canvas ??= GetComponentInParent<Canvas>();
                 canvas ??= GetComponentInChildren<Canvas>();
 
@@ -56,7 +56,7 @@ namespace Valve.VR.InteractionSystem
 
                 //if we are in a scrollbox or scrollview or whatever only enable if the item is visible, else hide completely or rescale to bounds
                 collider = BoxGO.AddComponent<BoxCollider>();
-                rect = GetComponent<RectTransform>();
+                rect = this.GetComponent<RectTransform>();
                 rect ??= GetComponentInChildren<RectTransform>();
                 rect ??= GetComponentInParent<RectTransform>();
                 //var transformedSize = canvas.transform.InverseTransformVector(new(rect.sizeDelta.x, rect.sizeDelta.y));
@@ -65,16 +65,16 @@ namespace Valve.VR.InteractionSystem
                 BoxGO.transform.localPosition = new(0, 0, -depth / 2);
                 colliderRoot = BoxGO.transform;
 
-                interactable = GetComponent<Interactable>();
+                interactable = this.GetComponent<Interactable>();
                 interactable.OnHandHoverBegin += OnHandHoverBegin;
                 interactable.OnHandHoverEnd += OnHandHoverEnd;
                 interactable.HandHoverUpdate += HandHoverUpdate;
 
-                Button button = GetComponent<Button>();
+                Button button = this.GetComponent<Button>();
                 button?.onClick.AddListener(new Action(OnButtonClick));
-                Toggle toggle = GetComponent<Toggle>();
+                Toggle toggle = this.GetComponent<Toggle>();
                 toggle?.onValueChanged.AddListener(new Action<bool>(OnToggleChange));
-                Slider slider = GetComponent<Slider>();
+                Slider slider = this.GetComponent<Slider>();
                 slider?.onValueChanged.AddListener(new Action<float>(OnSliderChange));
 
                 scrollRect = GetComponentInParent<ScrollRect>();
@@ -91,13 +91,11 @@ namespace Valve.VR.InteractionSystem
                     UpdateColliderForScrollRect(collider);
                 }
 
-                var dropdownitem = GetComponent<Dropdown.DropdownItem>();
-                //todo if we are in a scrollview only have colliders for what is visible -> investigate more with explorer
-                //we can surely get the world coords of the scrollview rect and then the coords of our ui element and decide based on that
-                dropdown = GetComponent<Dropdown>();
+                var dropdownitem = this.GetComponent<Dropdown.DropdownItem>();
+                dropdown = this.GetComponent<Dropdown>();
                 dropdown ??= GetComponentInParent<Dropdown>();
 
-                if (dropdownitem != null && dropdown != null)
+                if (/*dropdownitem != null && */dropdown != null)
                 {
                     MelonLogger.Msg(gameObject.name + " found dropdown" + dropdown.name);
                     //dropdown.
@@ -248,6 +246,7 @@ namespace Valve.VR.InteractionSystem
                 {
                     InputModule.Instance.PointerPressedUpdate(gameObject, position);
                 }
+                //this gets calles, and we can set sliders to min or max. probably position needs to be scaled or transformed somehow
             }
             else
             {
@@ -278,7 +277,7 @@ namespace Valve.VR.InteractionSystem
             }
             if (canvas is null)
             {
-                canvas ??= GetComponent<Canvas>();
+                canvas ??= this.GetComponent<Canvas>();
                 canvas ??= GetComponentInParent<Canvas>();
                 canvas ??= GetComponentInChildren<Canvas>();
             }

@@ -17,7 +17,7 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         void Awake()
         {
-            Rigidbody rigidbody = GetComponent<Rigidbody>();
+            Rigidbody rigidbody =this.GetComponent<Rigidbody>();
             if (rigidbody)
             {
                 rigidbody.Sleep();

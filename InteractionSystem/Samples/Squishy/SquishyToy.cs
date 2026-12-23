@@ -22,17 +22,17 @@ namespace Valve.VR.InteractionSystem.Sample
         {
             if (rigidbody == null)
             {
-                rigidbody = GetComponent<Rigidbody>();
+                rigidbody =this.GetComponent<Rigidbody>();
             }
 
             if (interactable == null)
             {
-                interactable = GetComponent<Interactable>();
+                interactable =this.GetComponent<Interactable>();
             }
 
             if (renderer == null)
             {
-                renderer = GetComponent<SkinnedMeshRenderer>();
+                renderer =this.GetComponent<SkinnedMeshRenderer>();
             }
         }
 

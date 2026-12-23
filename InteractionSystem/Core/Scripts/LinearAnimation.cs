@@ -26,12 +26,12 @@ namespace Valve.VR.InteractionSystem
         {
             if (animation == null)
             {
-                animation = GetComponent<Animation>();
+                animation =this.GetComponent<Animation>();
             }
 
             if (linearMapping == null)
             {
-                linearMapping = GetComponent<LinearMapping>();
+                linearMapping =this.GetComponent<LinearMapping>();
             }
 
             //We're assuming the animation has a single clip, and that's the one we're

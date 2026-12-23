@@ -28,12 +28,12 @@ namespace Valve.VR.InteractionSystem
         {
             if (audioSource == null)
             {
-                audioSource = GetComponent<AudioSource>();
+                audioSource =this.GetComponent<AudioSource>();
             }
 
             if (linearMapping == null)
             {
-                linearMapping = GetComponent<LinearMapping>();
+                linearMapping =this.GetComponent<LinearMapping>();
             }
         }
 

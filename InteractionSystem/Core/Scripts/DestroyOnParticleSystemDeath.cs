@@ -19,7 +19,7 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         void Awake()
         {
-            particles = GetComponent<ParticleSystem>();
+            particles =this.GetComponent<ParticleSystem>();
 
             InvokeRepeating("CheckParticleSystem", 0.1f, 0.1f);
         }

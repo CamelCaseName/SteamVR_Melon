@@ -27,7 +27,7 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         public void Awake()
         {
-            areaMesh = GetComponent<MeshRenderer>();
+            areaMesh =this.GetComponent<MeshRenderer>();
 
             tintColorId = Shader.PropertyToID("_BaseColor");
 
@@ -101,7 +101,7 @@ namespace Valve.VR.InteractionSystem
                 return;
             }
 
-            areaMesh = GetComponent<MeshRenderer>();
+            areaMesh =this.GetComponent<MeshRenderer>();
 
             if (locked)
             {
@@ -116,7 +116,7 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         private bool CalculateBounds()
         {
-            MeshFilter meshFilter = GetComponent<MeshFilter>();
+            MeshFilter meshFilter =this.GetComponent<MeshFilter>();
             if (meshFilter == null)
             {
                 return false;

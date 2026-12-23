@@ -90,7 +90,7 @@ namespace Valve.VR
                 triangles = triangles
             };
 
-            GetComponent<MeshFilter>().mesh = mesh;
+           this.GetComponent<MeshFilter>().mesh = mesh;
         }
 
         private void OnDeviceConnected(int i, bool connected)
@@ -100,7 +100,7 @@ namespace Valve.VR
                 return;
             }
 
-            GetComponent<MeshFilter>().mesh = null;
+           this.GetComponent<MeshFilter>().mesh = null;
 
             if (connected)
             {
@@ -151,14 +151,14 @@ namespace Valve.VR
 
         void OnEnable()
         {
-            GetComponent<MeshFilter>().mesh = null;
+           this.GetComponent<MeshFilter>().mesh = null;
             SteamVREvents.DeviceConnected.Listen(OnDeviceConnected);
         }
 
         void OnDisable()
         {
             SteamVREvents.DeviceConnected.Remove(OnDeviceConnected);
-            GetComponent<MeshFilter>().mesh = null;
+           this.GetComponent<MeshFilter>().mesh = null;
         }
 
 #if UNITY_EDITOR

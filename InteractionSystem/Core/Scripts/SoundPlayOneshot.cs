@@ -28,7 +28,7 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         void Awake()
         {
-            thisAudioSource = GetComponent<AudioSource>();
+            thisAudioSource =this.GetComponent<AudioSource>();
 
             if (playOnAwake)
             {
