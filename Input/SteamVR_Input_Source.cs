@@ -8,7 +8,7 @@ namespace Valve.VR
 {
     public static class SteamVRInputSource
     {
-        public static int numSources = System.Enum.GetValues(typeof(SteamVRInputSources)).Length;
+        public static int numSources = Enum.GetValues(typeof(SteamVRInputSources)).Length;
 
         private static ulong[] inputSourceHandlesBySource;
         private static Dictionary<ulong, SteamVRInputSources> inputSourceSourcesByHandle = new();
@@ -42,7 +42,7 @@ namespace Valve.VR
         {
             if (allSources == null)
             {
-                allSources = (SteamVRInputSources[])System.Enum.GetValues(typeof(SteamVRInputSources));
+                allSources = (SteamVRInputSources[])Enum.GetValues(typeof(SteamVRInputSources));
             }
 
             return allSources;
@@ -58,7 +58,7 @@ namespace Valve.VR
         public static void Initialize()
         {
             List<SteamVRInputSources> allSourcesList = new();
-            string[] enumNames = System.Enum.GetNames(enumType);
+            string[] enumNames = Enum.GetNames(enumType);
             inputSourceHandlesBySource = new ulong[enumNames.Length];
             inputSourceSourcesByHandle = new Dictionary<ulong, SteamVRInputSources>();
 

@@ -49,13 +49,13 @@ namespace Valve.VR
                     forcingInitialization = true;
                 }
 
-                SteamVRRender renderInstance = GameObject.FindObjectOfType<SteamVRRender>();
+                SteamVRRender renderInstance = FindObjectOfType<SteamVRRender>();
                 if (renderInstance != null)
                 {
                     steamVRObject = renderInstance.gameObject;
                 }
 
-                SteamVRBehaviour behaviourInstance = GameObject.FindObjectOfType<SteamVRBehaviour>();
+                SteamVRBehaviour behaviourInstance = FindObjectOfType<SteamVRBehaviour>();
                 if (behaviourInstance != null)
                 {
                     steamVRObject = behaviourInstance.gameObject;
@@ -93,7 +93,7 @@ namespace Valve.VR
 
                 if (_instance != null && _instance.doNotDestroy)
                 {
-                    GameObject.DontDestroyOnLoad(_instance.transform.root.gameObject);
+                    DontDestroyOnLoad(_instance.transform.root.gameObject);
                 }
 
                 initializing = false;

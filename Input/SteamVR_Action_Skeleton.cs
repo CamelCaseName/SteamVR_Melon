@@ -1548,7 +1548,7 @@ namespace Valve.VR
         public const int ring = 3;
         public const int pinky = 4;
 
-        public static SteamVRSkeletonFingerIndexEnum[] enumArray = (SteamVRSkeletonFingerIndexEnum[])System.Enum.GetValues(typeof(SteamVRSkeletonFingerIndexEnum));
+        public static SteamVRSkeletonFingerIndexEnum[] enumArray = (SteamVRSkeletonFingerIndexEnum[])Enum.GetValues(typeof(SteamVRSkeletonFingerIndexEnum));
     }
 
     /// <summary>The order of the fingerSplays that SteamVR Skeleton Input outputs</summary>
@@ -1559,7 +1559,7 @@ namespace Valve.VR
         public const int middleRing = 2;
         public const int ringPinky = 3;
 
-        public static SteamVRSkeletonFingerSplayIndexEnum[] enumArray = (SteamVRSkeletonFingerSplayIndexEnum[])System.Enum.GetValues(typeof(SteamVRSkeletonFingerSplayIndexEnum));
+        public static SteamVRSkeletonFingerSplayIndexEnum[] enumArray = (SteamVRSkeletonFingerSplayIndexEnum[])Enum.GetValues(typeof(SteamVRSkeletonFingerSplayIndexEnum));
     }
 
     public enum SteamVRSkeletonFingerSplayIndexEnum

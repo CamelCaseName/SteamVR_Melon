@@ -193,7 +193,7 @@ namespace Valve.VR.InteractionSystem
                     }
                     else
                     {
-                        MelonLoader.MelonLogger.Warning("[SteamVR Interaction System] Throwable: No Velocity Estimator component on object but release style set to short estimation. Please add one or change the release style.");
+                        MelonLogger.Warning("[SteamVR Interaction System] Throwable: No Velocity Estimator component on object but release style set to short estimation. Please add one or change the release style.");
 
                         velocity = rigidbody.velocity;
                         angularVelocity = rigidbody.angularVelocity;

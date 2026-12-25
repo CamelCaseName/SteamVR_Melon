@@ -35,7 +35,7 @@ namespace Valve.VR.InteractionSystem
             {
                 if (_instance == null)
                 {
-                    _instance = GameObject.FindObjectOfType<InputModule>();
+                    _instance = FindObjectOfType<InputModule>();
                 }
 
                 return _instance;

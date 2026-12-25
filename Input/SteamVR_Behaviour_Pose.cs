@@ -129,6 +129,7 @@ namespace Valve.VR
             onTransformUpdated?.Send(this, inputSource);
             onTransformUpdatedEvent?.Invoke(this, inputSource);
         }
+
         protected virtual void UpdateTransform()
         {
             CheckDeviceIndex();

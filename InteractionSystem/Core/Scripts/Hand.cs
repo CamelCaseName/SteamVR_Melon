@@ -887,12 +887,12 @@ namespace Valve.VR.InteractionSystem
             playerInstance = Player.instance;
             if (!playerInstance)
             {
-                MelonLoader.MelonLogger.Error("[HPVR Interaction] No player instance found in Hand Start()");
+                MelonLogger.Error("[HPVR Interaction] No player instance found in Hand Start()");
             }
 
             if (this.gameObject.layer == 0)
             {
-                MelonLoader.MelonLogger.Warning("[HPVR Interaction] Hand is on default layer. This puts unnecessary strain on hover checks as it is always true for hand colliders (which are then ignored).");
+                MelonLogger.Warning("[HPVR Interaction] Hand is on default layer. This puts unnecessary strain on hover checks as it is always true for hand colliders (which are then ignored).");
             }
             else
             {
@@ -1010,7 +1010,7 @@ namespace Valve.VR.InteractionSystem
                 //we get some colliding speres here
                 if (numColliding >= ColliderArraySize)
                 {
-                    MelonLoader.MelonLogger.Warning("[HPVR Interaction] This hand is overlapping the max number of colliders: " + ColliderArraySize + ". Some collisions may be missed. Increase ColliderArraySize on Hand.cs");
+                    MelonLogger.Warning("[HPVR Interaction] This hand is overlapping the max number of colliders: " + ColliderArraySize + ". Some collisions may be missed. Increase ColliderArraySize on Hand.cs");
                 }
 
                 // DebugVar
@@ -1479,7 +1479,7 @@ namespace Valve.VR.InteractionSystem
         {
             if (spewDebugText)
             {
-                MelonLoader.MelonLogger.Msg("[HPVR Interaction] Hand (" + this.name + "): " + msg);
+                MelonLogger.Msg("[HPVR Interaction] Hand (" + this.name + "): " + msg);
             }
         }
 

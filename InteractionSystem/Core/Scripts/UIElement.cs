@@ -52,8 +52,6 @@ namespace Valve.VR.InteractionSystem
                 BoxGO.transform.parent = transform;
                 BoxGO.layer = LayerMask.NameToLayer("UI");
 
-                //todo scrollviews still off
-
                 //if we are in a scrollbox or scrollview or whatever only enable if the item is visible, else hide completely or rescale to bounds
                 collider = BoxGO.AddComponent<BoxCollider>();
                 rect = this.GetComponent<RectTransform>();

@@ -371,9 +371,9 @@ namespace Valve.VR
                 // Do the stereo panorama screenshot
                 // Figure out where the view is
                 GameObject screenshotPosition = new("screenshotPosition");
-                screenshotPosition.transform.position = SteamVRRender.Top().transform.position;
-                screenshotPosition.transform.rotation = SteamVRRender.Top().transform.rotation;
-                screenshotPosition.transform.localScale = SteamVRRender.Top().transform.lossyScale;
+                screenshotPosition.transform.position = Top().transform.position;
+                screenshotPosition.transform.rotation = Top().transform.rotation;
+                screenshotPosition.transform.localScale = Top().transform.lossyScale;
                 SteamVRUtils.TakeStereoScreenshot(screenshotHandle, screenshotPosition, 32, 0.064f, ref previewFilename, ref VRFilename);
 
                 // and submit it

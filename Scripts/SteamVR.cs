@@ -198,7 +198,7 @@ namespace Valve.VR
                 EVRApplicationError evrapplicationError = OpenVR.Applications.AddApplicationManifest(manifestFile, true);
                 if (evrapplicationError != EVRApplicationError.None)
                 {
-                    if (!SteamVR.usingNativeSupport)
+                    if (!usingNativeSupport)
                     {
                         ReportGeneralErrors();
                         initializedState = InitializedStates.InitializeFailure;
@@ -271,16 +271,16 @@ namespace Valve.VR
                 case EVRInitError.None:
                     break;
                 case EVRInitError.VendorSpecificUnableToConnectToOculusRuntime:
-                    MelonLoader.MelonLogger.Warning("[HPVR] Initialization Failed!  Make sure device is on, Oculus runtime is installed, and OVRService_*.exe is running.");
+                    MelonLogger.Warning("[HPVR] Initialization Failed!  Make sure device is on, Oculus runtime is installed, and OVRService_*.exe is running.");
                     break;
                 case EVRInitError.InitVRClientDLLNotFound:
-                    MelonLoader.MelonLogger.Warning("[HPVR] Drivers not found!  They can be installed via Steam under Library > Tools.  Visit http://steampowered.com to install Steam.");
+                    MelonLogger.Warning("[HPVR] Drivers not found!  They can be installed via Steam under Library > Tools.  Visit http://steampowered.com to install Steam.");
                     break;
                 case EVRInitError.DriverRuntimeOutOfDate:
-                    MelonLoader.MelonLogger.Warning("[HPVR] Initialization Failed!  Make sure device's runtime is up to date.");
+                    MelonLogger.Warning("[HPVR] Initialization Failed!  Make sure device's runtime is up to date.");
                     break;
                 default:
-                    MelonLoader.MelonLogger.Warning("[HPVR] " + OpenVR.GetStringForHmdError(error));
+                    MelonLogger.Warning("[HPVR] " + OpenVR.GetStringForHmdError(error));
                     break;
             }
         }
@@ -371,7 +371,7 @@ namespace Valve.VR
 
                     if (error != EVRInitError.None)
                     {
-                        MelonLoader.MelonLogger.Error("[HPVR] Error during OpenVR Init: " + error.ToString());
+                        MelonLogger.Error("[HPVR] Error during OpenVR Init: " + error.ToString());
                         return false;
                     }
 
@@ -446,7 +446,7 @@ namespace Valve.VR
                 if (existingFile != null && existingFile.applications != null && existingFile.applications.Count > 0 &&
                     existingFile.applications[0].app_key != SteamVRSettings.instance.editorAppKey)
                 {
-                    MelonLoader.MelonLogger.Msg("[HPVR] Deleting existing VRManifest because it has a different app key.");
+                    MelonLogger.Msg("[HPVR] Deleting existing VRManifest because it has a different app key.");
                     FileInfo existingInfo = new(fullPath);
                     if (existingInfo.IsReadOnly)
                     {
@@ -459,7 +459,7 @@ namespace Valve.VR
                 if (existingFile != null && existingFile.applications != null && existingFile.applications.Count > 0 &&
                     existingFile.applications[0].action_manifest_path != fullManifestPath.FullName)
                 {
-                    MelonLoader.MelonLogger.Msg("[HPVR] Deleting existing VRManifest because it has a different action manifest path:" +
+                    MelonLogger.Msg("[HPVR] Deleting existing VRManifest because it has a different action manifest path:" +
                         "\nExisting:" + existingFile.applications[0].action_manifest_path +
                         "\nNew: " + fullManifestPath.FullName);
                     FileInfo existingInfo = new(fullPath);
@@ -539,7 +539,7 @@ namespace Valve.VR
 
             if (string.IsNullOrEmpty(SteamVRSettings.instance.editorAppKey))
             {
-                MelonLoader.MelonLogger.Error("[HPVR] Critical Error identifying application. EditorAppKey is null or empty. Input may not work.");
+                MelonLogger.Error("[HPVR] Critical Error identifying application. EditorAppKey is null or empty. Input may not work.");
                 return;
             }
 
@@ -548,13 +548,13 @@ namespace Valve.VR
             EVRApplicationError addManifestErr = OpenVR.Applications.AddApplicationManifest(manifestPath, true);
             if (addManifestErr != EVRApplicationError.None)
             {
-                MelonLoader.MelonLogger.Error("[HPVR] Error adding vr manifest file: " + addManifestErr.ToString());
+                MelonLogger.Error("[HPVR] Error adding vr manifest file: " + addManifestErr.ToString());
             }
             else
             {
                 if (showLogs)
                 {
-                    MelonLoader.MelonLogger.Msg("[HPVR] Successfully added VR manifest to SteamVR");
+                    MelonLogger.Msg("[HPVR] Successfully added VR manifest to SteamVR");
                 }
             }
 
@@ -563,13 +563,13 @@ namespace Valve.VR
 
             if (applicationIdentifyErr != EVRApplicationError.None)
             {
-                MelonLoader.MelonLogger.Error("[HPVR] Error identifying application: " + applicationIdentifyErr.ToString());
+                MelonLogger.Error("[HPVR] Error identifying application: " + applicationIdentifyErr.ToString());
             }
             else
             {
                 if (showLogs)
                 {
-                    MelonLoader.MelonLogger.Msg(string.Format("[HPVR] Successfully identified process as editor project to SteamVR ({0})", SteamVRSettings.instance.editorAppKey));
+                    MelonLogger.Msg(string.Format("[HPVR] Successfully identified process as editor project to SteamVR ({0})", SteamVRSettings.instance.editorAppKey));
                 }
             }
         }
@@ -578,17 +578,17 @@ namespace Valve.VR
 
         private void OnInitializing(bool initializing)
         {
-            SteamVR.Initializing = initializing;
+            Initializing = initializing;
         }
 
         private void OnCalibrating(bool calibrating)
         {
-            SteamVR.Calibrating = calibrating;
+            Calibrating = calibrating;
         }
 
         private void OnOutOfRange(bool outOfRange)
         {
-            SteamVR.OutOfRange = outOfRange;
+            OutOfRange = outOfRange;
         }
 
         private void OnDeviceConnected(int i, bool connected)
@@ -617,7 +617,7 @@ namespace Valve.VR
                 var result = poses[(int)OpenVR.kUnTrackedDeviceIndexHmd].eTrackingResult;
 
                 var initializing = result == ETrackingResult.Uninitialized;
-                if (initializing != SteamVR.Initializing)
+                if (initializing != Initializing)
                 {
                     SteamVREvents.Initializing.Send(initializing);
                 }
@@ -625,7 +625,7 @@ namespace Valve.VR
                 var calibrating =
                     result == ETrackingResult.CalibratingInProgress ||
                     result == ETrackingResult.CalibratingOutOfRange;
-                if (calibrating != SteamVR.Calibrating)
+                if (calibrating != Calibrating)
                 {
                     SteamVREvents.Calibrating.Send(calibrating);
                 }
@@ -633,7 +633,7 @@ namespace Valve.VR
                 var outOfRange =
                     result == ETrackingResult.RunningOutOfRange ||
                     result == ETrackingResult.CalibratingOutOfRange;
-                if (outOfRange != SteamVR.OutOfRange)
+                if (outOfRange != OutOfRange)
                 {
                     SteamVREvents.OutOfRange.Send(outOfRange);
                 }
@@ -645,7 +645,13 @@ namespace Valve.VR
         private SteamVR()
         {
             hmd = OpenVR.System;
-            MelonLoader.MelonLogger.Msg($"Initialized. Connected to {hmdTrackingSystemName} : {hmdModelNumber} : {hmdSerialNumber} :: {hmdType}");
+            MelonLogger.Msg($"Initialized. Connected to {hmdTrackingSystemName} : {hmdModelNumber} : {hmdSerialNumber} :: {hmdType}");
+            MelonLogger.Warning("If your controllers disappear after you take the headset off for a few seconds, Go into Steam VR Settings, Video, show advanced options, disable \"Pause VR When Headset is Idle\".");
+            if(hmdType == "frame_hmd")
+            {
+                //output info on pause vr when headset idle
+                MelonLogger.Warning("It seems you are on a Steam Frame, you also need to change the settings on your headset VR Settings. In your headset, go into VR Settings, Video, show advanced options, disable \"Pause VR When Headset is Idle\".");
+            }
 
             compositor = OpenVR.Compositor;
             overlay = OpenVR.Overlay;

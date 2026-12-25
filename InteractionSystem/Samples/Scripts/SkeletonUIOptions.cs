@@ -14,7 +14,7 @@ namespace Valve.VR.InteractionSystem.Sample
             for (int handIndex = 0; handIndex < Player.instance.hands.Length; handIndex++)
             {
                 Hand hand = Player.instance.hands[handIndex];
-                hand?.SetSkeletonRangeOfMotion(Valve.VR.EVRSkeletalMotionRange.WithController);
+                hand?.SetSkeletonRangeOfMotion(EVRSkeletalMotionRange.WithController);
             }
         }
 
@@ -23,7 +23,7 @@ namespace Valve.VR.InteractionSystem.Sample
             for (int handIndex = 0; handIndex < Player.instance.hands.Length; handIndex++)
             {
                 Hand hand = Player.instance.hands[handIndex];
-                hand?.SetSkeletonRangeOfMotion(Valve.VR.EVRSkeletalMotionRange.WithoutController);
+                hand?.SetSkeletonRangeOfMotion(EVRSkeletalMotionRange.WithoutController);
             }
         }
 

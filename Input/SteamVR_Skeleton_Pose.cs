@@ -159,7 +159,7 @@ namespace Valve.VR
             {
                 if (_enumList == null)
                 {
-                    _enumList = (SteamVRSkeletonFingerExtensionTypes[])System.Enum.GetValues(typeof(SteamVRSkeletonFingerExtensionTypes));
+                    _enumList = (SteamVRSkeletonFingerExtensionTypes[])Enum.GetValues(typeof(SteamVRSkeletonFingerExtensionTypes));
                 }
 
                 return _enumList;

@@ -28,7 +28,7 @@ namespace Valve.VR.InteractionSystem.Sample
         [HideFromIl2Cpp]
         private IEnumerator DoPlant()
         {
-            GameObject planting = GameObject.Instantiate<GameObject>(prefab);
+            GameObject planting = Instantiate(prefab);
             planting.transform.position = this.transform.position;
             planting.transform.rotation = Quaternion.Euler(0, UnityEngine.Random.value * 360f, 0);
 

@@ -1428,9 +1428,9 @@ namespace Valve.VR
                 else
                 {
                     int numActions = 0;
-                    if (SteamVRInput.actions != null)
+                    if (actions != null)
                     {
-                        numActions = SteamVRInput.actions.Length;
+                        numActions = actions.Length;
 
                         if (showLogs)
                         {
@@ -1466,7 +1466,7 @@ namespace Valve.VR
 
             if (File.Exists(fullPath))
             {
-                jsonText = System.IO.File.ReadAllText(fullPath);
+                jsonText = File.ReadAllText(fullPath);
             }
             else
             {
@@ -1475,7 +1475,7 @@ namespace Valve.VR
 
             string newHashFromFile = SteamVRUtils.GetBadMD5Hash(jsonText);
 
-            string newJSON = JsonConvert.SerializeObject(SteamVRInput.actionFile, Formatting.Indented, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+            string newJSON = JsonConvert.SerializeObject(actionFile, Formatting.Indented, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
 
             string newHashFromMemory = SteamVRUtils.GetBadMD5Hash(newJSON);
 
@@ -1528,7 +1528,7 @@ namespace Valve.VR
 
             if (actionsFileExists)
             {
-                jsonText = System.IO.File.ReadAllText(actionsFilePath);
+                jsonText = File.ReadAllText(actionsFilePath);
             }
             else
             {

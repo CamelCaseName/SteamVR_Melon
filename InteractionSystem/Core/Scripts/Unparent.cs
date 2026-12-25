@@ -29,7 +29,7 @@ namespace Valve.VR.InteractionSystem
         {
             if (oldParent == null)
             {
-                GameObject.Destroy(gameObject);
+                Destroy(gameObject);
             }
         }
 
