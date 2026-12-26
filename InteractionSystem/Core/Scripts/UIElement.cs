@@ -9,6 +9,7 @@ using Il2CppTMPro;
 using MelonLoader;
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UI;
 
 namespace Valve.VR.InteractionSystem
@@ -39,6 +40,8 @@ namespace Valve.VR.InteractionSystem
         private Dropdown.DropdownItem dropDownItem;
         private TMP_Dropdown dropdown2;
         private bool partialVisible = false;
+        private bool isScrollRect;
+
         [HideFromIl2Cpp]
         public event Action OnSubmit;
 
@@ -79,16 +82,20 @@ namespace Valve.VR.InteractionSystem
                 slider?.onValueChanged.AddListener(new Action<float>(OnSliderChange));
 
                 scrollRect = GetComponent<ScrollRect>();
+                if (scrollRect != null)
+                {
+                    isScrollRect = true;
+                }
                 scrollRect ??= GetComponentInParent<ScrollRect>();
                 scrollRect?.onValueChanged.AddListener((Action<Vector2>)(change =>
                 {
-                    //UpdateColliderForScrollRect(collider);
+                    UpdateColliderForScrollRect();
                 }));
 
                 if (scrollRect != null)
                 {
-                    MelonLogger.Msg(gameObject.name + " found scrollrect" + scrollRect.name);
-                    //UpdateColliderForScrollRect(collider);
+                    //MelonLogger.Msg(gameObject.name + " found scrollrect" + scrollRect.name);
+                    UpdateColliderForScrollRect();
                 }
 
                 dropDownItem = this.GetComponent<Dropdown.DropdownItem>();
@@ -124,49 +131,64 @@ namespace Valve.VR.InteractionSystem
             }
         }
 
-        private void UpdateColliderForScrollRect(BoxCollider collider)
+        private void UpdateColliderForScrollRect()
         {
-            if (WasCollected || !enabled)
+            if (WasCollected || !enabled || isScrollRect)
             {
                 return;
             }
 
             partialVisible = false;
-            var view = scrollRect.m_ViewBounds;
-            var coll = collider.bounds;
-            //item is fully visible
-            if (view.Contains(coll.min) && view.Contains(coll.max))
+
+            //scrollrect contentbounds remembers where we are
+            //scrollrect.rect is the total size of the dropdown rect.
+            //scrollrect.content position is how fare we scrolled. so everything whose lower position is smaller than that localposition.y ->
+
+            if (scrollRect.vertical)
             {
-                colliderRoot.gameObject.SetActive(true);
-            }
-            //partially visible
-
-            //todo if we are in a scrollview only have colliders for what is visible -> investigate more with explorer
-            //we can surely get the world coords of the scrollview rect and then the coords of our ui element and decide based on that
-            //todo test if the coordinates are all from the same origin/reference
-            else if (view.Intersects(coll))
-            {
-                // The min and max points
-                Vector3 min = new();
-                Vector3 max = new();
-
-                min.x = Mathf.Max(view.min.x, coll.min.x);
-                min.y = Mathf.Max(view.min.y, coll.min.y);
-                min.z = Mathf.Max(view.min.z, coll.min.z);
-
-                max.x = Mathf.Min(view.max.x, coll.max.x);
-                max.y = Mathf.Min(view.max.y, coll.max.y);
-                max.z = Mathf.Min(view.max.z, coll.max.z);
-
-                coll.SetMinMax(min, max);
-                partialVisible = true;
-                //set new collider bounds
-
-                colliderRoot.gameObject.SetActive(true);
+                var scrollPos = scrollRect.content.offsetMin.y; //for example -688, depends on how far you scrolled.its the cutoff for upper end, but negative
+                float rectTop = rect.offsetMax.y;
+                float rectBottom = rect.offsetMin.y;
+                float viewPortSizeY = scrollRect.m_Rect.sizeDelta.y; // 400 for example
+                const int leeway = 10;
+                if (scrollPos + rectBottom > leeway) // we are completely outside above
+                {
+                    //MelonLogger.Msg($"{name} out the top -> {scrollPos} + {rectBottom} = {scrollPos + rectBottom}");
+                    collider.gameObject.SetActive(false);
+                }
+                else if (scrollPos + rectTop > leeway) //partial clipped at the top
+                {
+                    //MelonLogger.Msg($"{name} partial out the top -> {scrollPos} + {rectTop} = {scrollPos + rectTop}");
+                    partialVisible = true;
+                    colliderRoot.localScale = new(collider.transform.localScale.x, (scrollPos + rectTop) / 2, depth);
+                    colliderRoot.localPosition = new(0, rect.sizeDelta.y - (scrollPos + rectTop), -depth / 2);
+                    collider.gameObject.SetActive(true);
+                }
+                else if (scrollPos + rectTop < -leeway && scrollPos + viewPortSizeY + rectBottom > leeway) // fully visible
+                {
+                    //MelonLogger.Msg($"{name} fully inside-> {rectTop} + {rectBottom} = {scrollPos + rectTop} | {scrollPos} + {viewPortSizeY} + {rectBottom} = {scrollPos + viewPortSizeY + rectBottom}");
+                    colliderRoot.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, depth);
+                    colliderRoot.localPosition = new(0, 0, -depth / 2);
+                    collider.gameObject.SetActive(true);
+                }
+                else if (scrollPos + viewPortSizeY + rectTop > leeway) // partial clipped at the bottom
+                {
+                    //MelonLogger.Msg($"{name} partial out the bottom ->{scrollPos} + {viewPortSizeY} + {rectTop} = {scrollPos + viewPortSizeY + rectTop}");
+                    partialVisible = true;
+                    float remainingY = (viewPortSizeY + scrollPos + rectTop);
+                    colliderRoot.localScale = new(collider.transform.localScale.x, remainingY / 2, depth);
+                    colliderRoot.localPosition = new(0, remainingY, -depth / 2);
+                    collider.gameObject.SetActive(true);
+                }
+                else //fully out the bottom
+                {
+                    //MelonLogger.Msg($"{name} out the bottom -> {scrollPos} + {viewPortSizeY} + {rectTop} = {scrollPos + viewPortSizeY + rectTop}");
+                    collider.gameObject.SetActive(false);
+                }
             }
             else
             {
-                colliderRoot.gameObject.SetActive(false);
+                //todo do the same for horizontal, but thats only used once in the customizer.
             }
         }
 
@@ -174,7 +196,7 @@ namespace Valve.VR.InteractionSystem
         {
             //MelonLogger.Msg("Move in pause, trying to scroll with left hand");
             var ScrollAmount = SteamVRActions.hpvr_Scroll.axis / 30;
-            MelonLogger.Msg("scroll by " + ScrollAmount);
+            //MelonLogger.Msg("scroll by " + ScrollAmount);
             if (!(scrollRect?.gameObject.activeInHierarchy ?? false))
             {
                 return;
@@ -185,10 +207,10 @@ namespace Valve.VR.InteractionSystem
                 return;
             }
 
-            MelonLogger.Msg("canvas " + canvas.name + "/" + canvas.transform.parent.name + " enabled");
-            MelonLogger.Msg("founds scrollview, scrolling");
-            MelonLogger.Msg("current pos: " + scrollRect.verticalNormalizedPosition);
-            MelonLogger.Msg("new pos: " + scrollRect.verticalNormalizedPosition + ScrollAmount);
+            //MelonLogger.Msg("canvas " + canvas.name + "/" + canvas.transform.parent.name + " enabled");
+            //MelonLogger.Msg("founds scrollview, scrolling");
+            //MelonLogger.Msg("current pos: " + scrollRect.verticalNormalizedPosition);
+            //MelonLogger.Msg("new pos: " + scrollRect.verticalNormalizedPosition + ScrollAmount);
             if (scrollRect.horizontal && scrollRect.vertical)
             {
                 //todo (later) check if this is even used
@@ -256,7 +278,7 @@ namespace Valve.VR.InteractionSystem
             {
                 if (scrollRect != null)
                 {
-                    MelonLogger.Msg($"{name} scrolling");
+                    //MelonLogger.Msg($"{name} scrolling");
                     UpdateScroll();
                 }
                 else if (slider != null)
@@ -400,6 +422,13 @@ namespace Valve.VR.InteractionSystem
                     if (canvas != null)
                     {
                         canvas.sortingOrder = 0;
+                        canvas.transform.localPosition = new(canvas.transform.localPosition.x, canvas.transform.localPosition.y, -5);
+                    }
+                    scrollRect = GetComponentInParent<ScrollRect>();
+                    if (scrollRect != null)
+                    {
+                        //MelonLogger.Msg(gameObject.name + " found scrollrect" + scrollRect.name);
+                        UpdateColliderForScrollRect();
                     }
                 }
             }

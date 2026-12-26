@@ -89,10 +89,9 @@ namespace Valve.VR.InteractionSystem
         {
             thisFramePointerPos = pointerPosition;
 
-            //todo investigate the slider coordinate scaling
             float x = (pointerPosition.x - lastPointerPos.x) * pointerResScale;
             float y = (pointerPosition.y - lastPointerPos.y) * pointerResScale;
-            MelonLogger.Msg($"pointer {x}:{y}");
+            //MelonLogger.Msg($"pointer {x}:{y}");
             AxisEventData axisData = GetAxisEventData(x, y, deadzone);
             ExecuteEvents.Execute(gameObject, axisData, ExecuteEvents.moveHandler);
             lastPointerPos = thisFramePointerPos;
