@@ -32,8 +32,10 @@ namespace Valve.VR.InteractionSystem
         private BoxCollider collider;
         bool startedMove = false;
         private ScrollRect scrollRect;
+        private Slider slider;
         bool isDropDownElement = false;
-        private Dropdown dropdown;
+        public Dropdown dropdown { get; private set; }
+        private Dropdown.DropdownItem dropDownItem;
         private TMP_Dropdown dropdown2;
         private bool partialVisible = false;
         [HideFromIl2Cpp]
@@ -51,6 +53,7 @@ namespace Valve.VR.InteractionSystem
                 var BoxGO = new GameObject(name + "Collider");
                 BoxGO.transform.parent = transform;
                 BoxGO.layer = LayerMask.NameToLayer("UI");
+                colliderRoot = BoxGO.transform;
 
                 //if we are in a scrollbox or scrollview or whatever only enable if the item is visible, else hide completely or rescale to bounds
                 collider = BoxGO.AddComponent<BoxCollider>();
@@ -59,9 +62,8 @@ namespace Valve.VR.InteractionSystem
                 rect ??= GetComponentInParent<RectTransform>();
                 //var transformedSize = canvas.transform.InverseTransformVector(new(rect.sizeDelta.x, rect.sizeDelta.y));
                 //BoxGO.transform.localScale = new(transformedSize.magnitude, transformedSize.y, 0.1f);
-                BoxGO.transform.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, depth);
-                BoxGO.transform.localPosition = new(0, 0, -depth / 2);
-                colliderRoot = BoxGO.transform;
+                colliderRoot.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, depth);
+                colliderRoot.localPosition = new(0, 0, -depth / 2);
 
                 interactable = this.GetComponent<Interactable>();
                 interactable.OnHandHoverBegin += OnHandHoverBegin;
@@ -72,37 +74,29 @@ namespace Valve.VR.InteractionSystem
                 button?.onClick.AddListener(new Action(OnButtonClick));
                 Toggle toggle = this.GetComponent<Toggle>();
                 toggle?.onValueChanged.AddListener(new Action<bool>(OnToggleChange));
-                Slider slider = this.GetComponent<Slider>();
+                slider = this.GetComponent<Slider>();
                 slider?.onValueChanged.AddListener(new Action<float>(OnSliderChange));
 
-                scrollRect = GetComponentInParent<ScrollRect>();
-                //todo if we are in a scrollview only have colliders for what is visible -> investigate more with explorer
-                //we can surely get the world coords of the scrollview rect and then the coords of our ui element and decide based on that
-                scrollRect?.onValueChanged.AddListener((Action<Vector2>)((Vector2 change) =>
+                scrollRect = GetComponent<ScrollRect>();
+                scrollRect ??= GetComponentInParent<ScrollRect>();
+                scrollRect?.onValueChanged.AddListener((Action<Vector2>)(change =>
                 {
-                    UpdateColliderForScrollRect(collider);
+                    //UpdateColliderForScrollRect(collider);
                 }));
 
                 if (scrollRect != null)
                 {
                     MelonLogger.Msg(gameObject.name + " found scrollrect" + scrollRect.name);
-                    UpdateColliderForScrollRect(collider);
+                    //UpdateColliderForScrollRect(collider);
                 }
 
-                var dropdownitem = this.GetComponent<Dropdown.DropdownItem>();
-                dropdown = this.GetComponent<Dropdown>();
-                dropdown ??= GetComponentInParent<Dropdown>();
-
-                if (/*dropdownitem != null && */dropdown != null)
-                {
-                    MelonLogger.Msg(gameObject.name + " found dropdown" + dropdown.name);
-                    //dropdown.
-                    //dropdown.
-                }
+                dropDownItem = this.GetComponent<Dropdown.DropdownItem>();
+                //dropdown = this.GetComponent<Dropdown>();
+                dropdown = GetComponentInParent<Dropdown>();
             }
             catch (Exception e)
             {
-                MelonLogger.Error(e);
+                MelonLogger.Error(name + ": " + e);
             }
         }
 
@@ -145,6 +139,9 @@ namespace Valve.VR.InteractionSystem
                 colliderRoot.gameObject.SetActive(true);
             }
             //partially visible
+
+            //todo if we are in a scrollview only have colliders for what is visible -> investigate more with explorer
+            //we can surely get the world coords of the scrollview rect and then the coords of our ui element and decide based on that
             //todo test if the coordinates are all from the same origin/reference
             else if (view.Intersects(coll))
             {
@@ -172,9 +169,39 @@ namespace Valve.VR.InteractionSystem
             }
         }
 
-        public void UpdateScroll(float change)
+        public void UpdateScroll()
         {
-            scrollRect?.SetVerticalNormalizedPosition(scrollRect?.verticalNormalizedPosition ?? 1 + change);
+            //MelonLogger.Msg("Move in pause, trying to scroll with left hand");
+            var ScrollAmount = SteamVRActions.hpvr_Scroll.axis / 30;
+            MelonLogger.Msg("scroll by " + ScrollAmount);
+            if (!(scrollRect?.gameObject.activeInHierarchy ?? false))
+            {
+                return;
+            }
+
+            if (scrollRect == null || !scrollRect.enabled)
+            {
+                return;
+            }
+
+            MelonLogger.Msg("canvas " + canvas.name + "/" + canvas.transform.parent.name + " enabled");
+            MelonLogger.Msg("founds scrollview, scrolling");
+            MelonLogger.Msg("current pos: " + scrollRect.verticalNormalizedPosition);
+            MelonLogger.Msg("new pos: " + scrollRect.verticalNormalizedPosition + ScrollAmount);
+            if (scrollRect.horizontal && scrollRect.vertical)
+            {
+                //todo (later) check if this is even used
+                scrollRect.SetHorizontalNormalizedPosition(scrollRect.horizontalNormalizedPosition + ScrollAmount);
+                scrollRect.SetVerticalNormalizedPosition(scrollRect.verticalNormalizedPosition + ScrollAmount);
+            }
+            else if (scrollRect.vertical)
+            {
+                scrollRect.SetVerticalNormalizedPosition(scrollRect.verticalNormalizedPosition + ScrollAmount);
+            }
+            else if (scrollRect.horizontal)
+            {
+                scrollRect.SetHorizontalNormalizedPosition(scrollRect.horizontalNormalizedPosition + ScrollAmount);
+            }
         }
 
         private void OnSliderChange(float obj)
@@ -224,12 +251,30 @@ namespace Valve.VR.InteractionSystem
             {
                 return;
             }
+            if (SteamVRActions.hpvr_Scroll.axis != 0)
+            {
+                if (scrollRect != null)
+                {
+                    UpdateScroll();
+                }
+                else if (slider != null)
+                {
+                    ScrollSlider();
+                }
+            }
             if (hand.uiInteractAction.GetStateUp(hand.handType))
             {
                 //we get here correctly, but nothing happens. either unityexplorers fault or we need to just hook the internal bit where the action resides and call it ourselves...
                 //it is unityexplorers fault because of its own input system
                 MelonLogger.Msg("submitting " + gameObject.name);
-                InputModule.Instance.Submit(gameObject);
+                if (isDropDownElement)
+                {
+                    dropdown.OnSelectItem(dropDownItem.toggle);
+                }
+                else
+                {
+                    InputModule.Instance.Submit(gameObject);
+                }
                 OnSubmit?.Invoke();
             }
             else if (hand.uiInteractAction.GetState(hand.handType))
@@ -255,6 +300,22 @@ namespace Valve.VR.InteractionSystem
                 }
                 //InputModule.Instance.HoverUpdate(gameObject, position);
             }
+        }
+
+        private void ScrollSlider()
+        {
+            var scaledAxis = SteamVRActions.hpvr_Scroll.axis / 30;
+            if (!(slider?.gameObject.activeInHierarchy ?? false))
+            {
+                return;
+            }
+
+            if (slider == null || !slider.enabled)
+            {
+                return;
+            }
+
+            slider.normalizedValue += scaledAxis;
         }
 
         //-------------------------------------------------
@@ -296,9 +357,32 @@ namespace Valve.VR.InteractionSystem
             }
 
             //update collider if needed
-            if (rect.sizeDelta.x != colliderRoot.localScale.x || rect.sizeDelta.y != colliderRoot.localScale.y || colliderRoot.localScale.z != depth)
+            if ((rect.sizeDelta.x != colliderRoot.localScale.x && rect.sizeDelta.x != 0) || rect.sizeDelta.y != colliderRoot.localScale.y || colliderRoot.localScale.z != depth)
             {
                 colliderRoot.localScale = new(rect.sizeDelta.x, rect.sizeDelta.y, depth);
+            }
+
+            if (dropDownItem != null && dropdown == null)
+            {
+                dropdown = this.GetComponentInParent<Dropdown>();
+                if (dropDownItem != null && dropdown != null)
+                {
+                    isDropDownElement = true;
+                    //MelonLogger.Msg(gameObject.name + " found dropdown" + dropdown.name);
+                    RectTransform upperRect = rect;
+                    depth = 0.2f;
+                    while (colliderRoot.localScale.x <= 0)
+                    {
+                        upperRect = upperRect.parent.GetComponent<RectTransform>();
+                        colliderRoot.localScale = new(upperRect.sizeDelta.x, rect.sizeDelta.y, depth);
+                    }
+                    colliderRoot.localScale = new(upperRect.sizeDelta.x, rect.sizeDelta.y, depth);
+                    var canvas = this.GetComponentInParent<Canvas>();
+                    if (canvas != null)
+                    {
+                        canvas.sortingOrder = 0;
+                    }
+                }
             }
             //positionis not needed
         }
