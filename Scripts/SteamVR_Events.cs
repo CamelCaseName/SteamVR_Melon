@@ -152,7 +152,7 @@ namespace Valve.VR
 
         public class Event<T>
         {
-            public event System.Action<T> OnEvent = new((T t0) => { });
+            public event System.Action<T> OnEvent = new(t0 => { });
 
             public void Listen(System.Action<T> action) { OnEvent += action; }
             public void Remove(System.Action<T> action) { OnEvent -= action; }
@@ -179,7 +179,7 @@ namespace Valve.VR
 
         public class Event<T0, T1>
         {
-            public event System.Action<T0, T1> OnEvent = new((T0 t0, T1 t1) => { });
+            public event System.Action<T0, T1> OnEvent = new((t0, t1) => { });
 
             public void Listen(System.Action<T0, T1> action) { OnEvent += action; }
             public void Remove(System.Action<T0, T1> action) { OnEvent -= action; }
@@ -206,7 +206,7 @@ namespace Valve.VR
 
         public class Event<T0, T1, T2>
         {
-            public event System.Action<T0, T1, T2> OnEvent = new((T0 t0, T1 t1, T2 t2) => { });
+            public event System.Action<T0, T1, T2> OnEvent = new((t0, t1, t2) => { });
 
             public void Listen(System.Action<T0, T1, T2> action) { OnEvent += action; }
             public void Remove(System.Action<T0, T1, T2> action) { OnEvent -= action; }
@@ -232,7 +232,7 @@ namespace Valve.VR
         }
         public class Event<T0, T1, T2, T3>
         {
-            public event Action<T0, T1, T2, T3> OnEvent = new((T0 t0, T1 t1, T2 t2, T3 t3) => { });
+            public event Action<T0, T1, T2, T3> OnEvent = new((t0, t1, t2, t3) => { });
 
             public void Listen(Action<T0, T1, T2, T3> action) { OnEvent += action; }
             public void Remove(Action<T0, T1, T2, T3> action) { OnEvent -= action; }

@@ -12,55 +12,61 @@ namespace Valve.VR
 {
     using System;
     using UnityEngine;
-    
-    
+
+
     public partial class SteamVRActions
     {
-        
+
         private static SteamVRActionBoolean p_hpvr_InteractUI;
-        
+
         private static SteamVRActionPose p_hpvr_Pose;
-        
+
         private static SteamVRActionSkeleton p_hpvr_SkeletonLeftHand;
-        
+
         private static SteamVRActionSkeleton p_hpvr_SkeletonRightHand;
-        
+
         private static SteamVRActionBoolean p_hpvr_SnapTurnLeft;
-        
+
         private static SteamVRActionBoolean p_hpvr_SnapTurnRight;
-        
+
         private static SteamVRActionBoolean p_hpvr_HeadsetOnHead;
-        
+
         private static SteamVRActionVector2 p_hpvr_Move;
-        
+
         private static SteamVRActionBoolean p_hpvr_UI_Radial;
-        
+
         private static SteamVRActionBoolean p_hpvr_Self_Radial;
-        
+
         private static SteamVRActionBoolean p_hpvr_Pee;
-        
+
         private static SteamVRActionBoolean p_hpvr_Masturbate;
-        
+
         private static SteamVRActionBoolean p_hpvr_Inventory;
-        
+
         private static SteamVRActionBoolean p_hpvr_Memories;
-        
+
         private static SteamVRActionBoolean p_hpvr_Opportunities;
-        
+
         private static SteamVRActionBoolean p_hpvr_Flash;
-        
+
         private static SteamVRActionBoolean p_hpvr_GameMenu;
-        
+
         private static SteamVRActionBoolean p_hpvr_Combat;
-        
+
         private static SteamVRActionBoolean p_hpvr_Crouch;
-        
+
         private static SteamVRActionBoolean p_hpvr_Grab;
-        
+
+        private static SteamVRActionSingle p_hpvr_Scroll;
+
+        private static SteamVRActionBoolean p_hpvr_Console;
+
+        private static SteamVRActionSingle p_hpvr_SmoothTurn;
+
         private static SteamVRActionVibration p_hpvr_LeftHaptic;
-        
+
         private static SteamVRActionVibration p_hpvr_RightHaptic;
-        
+
         public static SteamVRActionBoolean hpvr_InteractUI
         {
             get
@@ -68,7 +74,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_InteractUI.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionPose hpvr_Pose
         {
             get
@@ -76,7 +82,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Pose.GetCopy<SteamVRActionPose>();
             }
         }
-        
+
         public static SteamVRActionSkeleton hpvr_SkeletonLeftHand
         {
             get
@@ -84,7 +90,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_SkeletonLeftHand.GetCopy<SteamVRActionSkeleton>();
             }
         }
-        
+
         public static SteamVRActionSkeleton hpvr_SkeletonRightHand
         {
             get
@@ -92,7 +98,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_SkeletonRightHand.GetCopy<SteamVRActionSkeleton>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_SnapTurnLeft
         {
             get
@@ -100,7 +106,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_SnapTurnLeft.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_SnapTurnRight
         {
             get
@@ -108,7 +114,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_SnapTurnRight.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_HeadsetOnHead
         {
             get
@@ -116,7 +122,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_HeadsetOnHead.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionVector2 hpvr_Move
         {
             get
@@ -124,7 +130,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Move.GetCopy<SteamVRActionVector2>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_UI_Radial
         {
             get
@@ -132,7 +138,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_UI_Radial.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Self_Radial
         {
             get
@@ -140,7 +146,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Self_Radial.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Pee
         {
             get
@@ -148,7 +154,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Pee.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Masturbate
         {
             get
@@ -156,7 +162,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Masturbate.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Inventory
         {
             get
@@ -164,7 +170,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Inventory.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Memories
         {
             get
@@ -172,7 +178,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Memories.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Opportunities
         {
             get
@@ -180,7 +186,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Opportunities.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Flash
         {
             get
@@ -188,7 +194,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Flash.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_GameMenu
         {
             get
@@ -196,7 +202,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_GameMenu.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Combat
         {
             get
@@ -204,7 +210,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Combat.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Crouch
         {
             get
@@ -212,7 +218,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Crouch.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
         public static SteamVRActionBoolean hpvr_Grab
         {
             get
@@ -220,7 +226,31 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_Grab.GetCopy<SteamVRActionBoolean>();
             }
         }
-        
+
+        public static SteamVRActionSingle hpvr_Scroll
+        {
+            get
+            {
+                return SteamVRActions.p_hpvr_Scroll.GetCopy<SteamVRActionSingle>();
+            }
+        }
+
+        public static SteamVRActionBoolean hpvr_Console
+        {
+            get
+            {
+                return SteamVRActions.p_hpvr_Console.GetCopy<SteamVRActionBoolean>();
+            }
+        }
+
+        public static SteamVRActionSingle hpvr_SmoothTurn
+        {
+            get
+            {
+                return SteamVRActions.p_hpvr_SmoothTurn.GetCopy<SteamVRActionSingle>();
+            }
+        }
+
         public static SteamVRActionVibration hpvr_LeftHaptic
         {
             get
@@ -228,7 +258,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_LeftHaptic.GetCopy<SteamVRActionVibration>();
             }
         }
-        
+
         public static SteamVRActionVibration hpvr_RightHaptic
         {
             get
@@ -236,7 +266,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr_RightHaptic.GetCopy<SteamVRActionVibration>();
             }
         }
-        
+
         private static void InitializeActionArrays()
         {
             Valve.VR.SteamVRInput.actions = new Valve.VR.SteamVRAction[] {
@@ -260,6 +290,9 @@ namespace Valve.VR
                     SteamVRActions.hpvr_Combat,
                     SteamVRActions.hpvr_Crouch,
                     SteamVRActions.hpvr_Grab,
+                    SteamVRActions.hpvr_Scroll,
+                    SteamVRActions.hpvr_Console,
+                    SteamVRActions.hpvr_SmoothTurn,
                     SteamVRActions.hpvr_LeftHaptic,
                     SteamVRActions.hpvr_RightHaptic};
             Valve.VR.SteamVRInput.actionsIn = new Valve.VR.ISteamVRActionIn[] {
@@ -282,7 +315,10 @@ namespace Valve.VR
                     SteamVRActions.hpvr_GameMenu,
                     SteamVRActions.hpvr_Combat,
                     SteamVRActions.hpvr_Crouch,
-                    SteamVRActions.hpvr_Grab};
+                    SteamVRActions.hpvr_Grab,
+                    SteamVRActions.hpvr_Scroll,
+                    SteamVRActions.hpvr_Console,
+                    SteamVRActions.hpvr_SmoothTurn};
             Valve.VR.SteamVRInput.actionsOut = new Valve.VR.ISteamVRActionOut[] {
                     SteamVRActions.hpvr_LeftHaptic,
                     SteamVRActions.hpvr_RightHaptic};
@@ -307,8 +343,11 @@ namespace Valve.VR
                     SteamVRActions.hpvr_GameMenu,
                     SteamVRActions.hpvr_Combat,
                     SteamVRActions.hpvr_Crouch,
-                    SteamVRActions.hpvr_Grab};
-            Valve.VR.SteamVRInput.actionsSingle = new Valve.VR.SteamVRActionSingle[0];
+                    SteamVRActions.hpvr_Grab,
+                    SteamVRActions.hpvr_Console};
+            Valve.VR.SteamVRInput.actionsSingle = new Valve.VR.SteamVRActionSingle[] {
+                    SteamVRActions.hpvr_Scroll,
+                    SteamVRActions.hpvr_SmoothTurn};
             Valve.VR.SteamVRInput.actionsVector2 = new Valve.VR.SteamVRActionVector2[] {
                     SteamVRActions.hpvr_Move};
             Valve.VR.SteamVRInput.actionsVector3 = new Valve.VR.SteamVRActionVector3[0];
@@ -332,9 +371,12 @@ namespace Valve.VR
                     SteamVRActions.hpvr_GameMenu,
                     SteamVRActions.hpvr_Combat,
                     SteamVRActions.hpvr_Crouch,
-                    SteamVRActions.hpvr_Grab};
+                    SteamVRActions.hpvr_Grab,
+                    SteamVRActions.hpvr_Scroll,
+                    SteamVRActions.hpvr_Console,
+                    SteamVRActions.hpvr_SmoothTurn};
         }
-        
+
         private static void PreInitActions()
         {
             SteamVRActions.p_hpvr_InteractUI = ((SteamVRActionBoolean)(SteamVRAction.Create<SteamVRActionBoolean>("/actions/hpvr/in/InteractUI")));
@@ -357,6 +399,9 @@ namespace Valve.VR
             SteamVRActions.p_hpvr_Combat = ((SteamVRActionBoolean)(SteamVRAction.Create<SteamVRActionBoolean>("/actions/hpvr/in/Combat")));
             SteamVRActions.p_hpvr_Crouch = ((SteamVRActionBoolean)(SteamVRAction.Create<SteamVRActionBoolean>("/actions/hpvr/in/Crouch")));
             SteamVRActions.p_hpvr_Grab = ((SteamVRActionBoolean)(SteamVRAction.Create<SteamVRActionBoolean>("/actions/hpvr/in/Grab")));
+            SteamVRActions.p_hpvr_Scroll = ((SteamVRActionSingle)(SteamVRAction.Create<SteamVRActionSingle>("/actions/hpvr/in/Scroll")));
+            SteamVRActions.p_hpvr_Console = ((SteamVRActionBoolean)(SteamVRAction.Create<SteamVRActionBoolean>("/actions/hpvr/in/Console")));
+            SteamVRActions.p_hpvr_SmoothTurn = ((SteamVRActionSingle)(SteamVRAction.Create<SteamVRActionSingle>("/actions/hpvr/in/SmoothTurn")));
             SteamVRActions.p_hpvr_LeftHaptic = ((SteamVRActionVibration)(SteamVRAction.Create<SteamVRActionVibration>("/actions/hpvr/out/LeftHaptic")));
             SteamVRActions.p_hpvr_RightHaptic = ((SteamVRActionVibration)(SteamVRAction.Create<SteamVRActionVibration>("/actions/hpvr/out/RightHaptic")));
         }

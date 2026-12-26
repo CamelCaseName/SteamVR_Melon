@@ -12,13 +12,13 @@ namespace Valve.VR
 {
     using System;
     using UnityEngine;
-    
-    
+
+
     public partial class SteamVRActions
     {
-        
+
         private static SteamVRInput_ActionSet_hpvr p_hpvr;
-        
+
         public static SteamVRInput_ActionSet_hpvr hpvr
         {
             get
@@ -26,7 +26,7 @@ namespace Valve.VR
                 return SteamVRActions.p_hpvr.GetCopy<SteamVRInput_ActionSet_hpvr>();
             }
         }
-        
+
         private static void StartPreInitActionSets()
         {
             SteamVRActions.p_hpvr = ((SteamVRInput_ActionSet_hpvr)(SteamVRActionSet.Create<SteamVRInput_ActionSet_hpvr>("/actions/hpvr")));

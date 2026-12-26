@@ -63,9 +63,9 @@ namespace Valve.VR
         public bool broadcastDeviceChanges = true;
 
         [HideFromIl2Cpp]
-        public event InputSourceHandler OnInputSource = new((SteamVRInputSources s) => { });
+        public event InputSourceHandler OnInputSource = new(s => { });
         [HideFromIl2Cpp]
-        public event DeviceIndexHandler OnDeviceIndex = new((int i) => { });
+        public event DeviceIndexHandler OnDeviceIndex = new(i => { });
 
         protected int deviceIndex = -1;
 
