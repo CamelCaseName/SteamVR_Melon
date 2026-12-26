@@ -33,6 +33,7 @@ namespace Valve.VR.InteractionSystem
         bool startedMove = false;
         private ScrollRect scrollRect;
         private Slider slider;
+        int sliderChangeCounter = 0;
         bool isDropDownElement = false;
         public Dropdown dropdown { get; private set; }
         private Dropdown.DropdownItem dropDownItem;
@@ -260,7 +261,7 @@ namespace Valve.VR.InteractionSystem
                 }
                 else if (slider != null)
                 {
-                    MelonLogger.Msg($"{name} sliding");
+                    //MelonLogger.Msg($"{name} sliding");
                     ScrollSlider();
                 }
             }
@@ -306,7 +307,7 @@ namespace Valve.VR.InteractionSystem
 
         private void ScrollSlider()
         {
-            var scaledAxis = SteamVRActions.hpvr_Scroll.axis / 60;
+            var scaledAxis = SteamVRActions.hpvr_Scroll.axis / 70;
             //MelonLogger.Msg($"{name} scaled axis {scaledAxis}");
             //if (!(slider?.gameObject.activeInHierarchy ?? false))
             //{
@@ -318,7 +319,22 @@ namespace Valve.VR.InteractionSystem
                 return;
             }
 
-            slider.normalizedValue += scaledAxis;
+            if (slider.wholeNumbers)
+            {
+                if (sliderChangeCounter == 0)
+                {
+                    slider.value -= Mathf.Sign(scaledAxis) * slider.stepSize;
+                }
+                sliderChangeCounter++;
+                if (sliderChangeCounter > 6)
+                {
+                    sliderChangeCounter = 0;
+                }
+            }
+            else
+            {
+                slider.normalizedValue -= scaledAxis;
+            }
         }
 
         //-------------------------------------------------
