@@ -255,10 +255,12 @@ namespace Valve.VR.InteractionSystem
             {
                 if (scrollRect != null)
                 {
+                    MelonLogger.Msg($"{name} scrolling");
                     UpdateScroll();
                 }
                 else if (slider != null)
                 {
+                    MelonLogger.Msg($"{name} sliding");
                     ScrollSlider();
                 }
             }
@@ -304,11 +306,12 @@ namespace Valve.VR.InteractionSystem
 
         private void ScrollSlider()
         {
-            var scaledAxis = SteamVRActions.hpvr_Scroll.axis / 30;
-            if (!(slider?.gameObject.activeInHierarchy ?? false))
-            {
-                return;
-            }
+            var scaledAxis = SteamVRActions.hpvr_Scroll.axis / 60;
+            //MelonLogger.Msg($"{name} scaled axis {scaledAxis}");
+            //if (!(slider?.gameObject.activeInHierarchy ?? false))
+            //{
+            //    return;
+            //}
 
             if (slider == null || !slider.enabled)
             {
